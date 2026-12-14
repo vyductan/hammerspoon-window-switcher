@@ -1,0 +1,11 @@
+.DS_Store
+bin/focuswin
+bin/focuswin.new
+bin/focuswin.prev
+bin/symhotkey
+bin/symhotkey.new
+tests/cmdtab-latency
+tests/cmdtab-latency.new
+tests/cmdtab-tap
+tests/cmdtab-tap.new
+Spoons/
