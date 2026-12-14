@@ -10,7 +10,7 @@ build_one() {
   shift 2
   swiftc -O "$@" "$src" -o "${out}.new"
   mv -f "${out}.new" "$out"
-  echo "built ${out#$ROOT/}"
+  echo "built ${out#"$ROOT"/}"
 }
 
 build_one "$ROOT/bin/focuswin.swift" "$ROOT/bin/focuswin" -F "$PRIVATE_FW" -framework SkyLight

@@ -18,6 +18,11 @@ else
   echo "linked $TARGET -> $ROOT"
 fi
 
+if [[ -d "$ROOT/.git" ]]; then
+  git -C "$ROOT" config core.hooksPath .githooks
+  echo "configured git hooksPath -> .githooks"
+fi
+
 if command -v hs >/dev/null 2>&1 && pgrep -x Hammerspoon >/dev/null 2>&1; then
   hs -c 'hs.timer.doAfter(0.2, hs.reload) return "reloading"' >/dev/null
   echo "reloaded Hammerspoon"

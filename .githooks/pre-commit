@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -e
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+./check.sh

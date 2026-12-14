@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure Lua and ShellCheck are installed
+        run: |
+          command -v luac >/dev/null 2>&1 || brew install lua
+          command -v shellcheck >/dev/null 2>&1 || brew install shellcheck
+      - name: Run checks
+        run: ./check.sh
